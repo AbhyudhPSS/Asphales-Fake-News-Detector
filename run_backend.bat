@@ -1,0 +1,3 @@
+@echo off
+echo Starting SATYA AI Backend API...
+.\venv\Scripts\python.exe api.py
