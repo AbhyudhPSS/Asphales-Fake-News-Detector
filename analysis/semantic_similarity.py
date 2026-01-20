@@ -27,7 +27,7 @@ def calculate_semantic_similarity(
     headline: str,
     article_headlines: List[str],
     min_similarity: float = 0.3
-) -> Tuple[float, List[str]]:
+) -> Tuple[float, List[str], List[int], List[float]]:
     """
     Calculate semantic similarity between a headline and a list of article headlines.
     
@@ -37,12 +37,14 @@ def calculate_semantic_similarity(
         min_similarity: Minimum similarity threshold to consider (default: 0.3)
     
     Returns:
-        Tuple of (max_similarity_score, matching_headlines):
+        Tuple of (max_similarity_score, matching_headlines, matching_indices, all_similarities):
         - max_similarity_score: The highest similarity score found (0.0 to 1.0)
         - matching_headlines: List of headlines with similarity >= min_similarity
+        - matching_indices: List of indices in article_headlines that meet min_similarity
+        - all_similarities: List of similarity scores for all articles (0.0 to 1.0)
     """
     if not article_headlines:
-        return 0.0, []
+        return 0.0, [], [], []
     
     try:
         model = _get_model()
@@ -59,21 +61,25 @@ def calculate_semantic_similarity(
         # Calculate similarities
         similarities = np.dot(article_norms, headline_norm.T).flatten()
         
-        # Get maximum similarity and clamp to [0.0, 1.0] range
-        # Cosine similarity can theoretically be [-1, 1], but we clamp to [0, 1] for semantic similarity
+        # Clamp similarities to [0.0, 1.0] range
+        similarities = np.clip(similarities, 0.0, 1.0)
+        
+        # Get maximum similarity
         max_similarity = float(np.max(similarities))
-        max_similarity = max(0.0, min(1.0, max_similarity))
         
         # Filter matching headlines
         matching_indices = np.where(similarities >= min_similarity)[0]
         matching_headlines = [article_headlines[i] for i in matching_indices]
         
-        return max_similarity, matching_headlines
+        # Convert all similarities to list
+        all_similarities = [float(s) for s in similarities]
+        
+        return max_similarity, matching_headlines, matching_indices.tolist(), all_similarities
         
     except Exception as e:
         # If model loading or encoding fails, return low score
         print(f"Warning: Semantic similarity calculation failed: {e}")
-        return 0.0, []
+        return 0.0, [], [], [0.0] * len(article_headlines)
 
 
 def get_semantic_score(headline: str, article_headlines: List[str]) -> float:
@@ -89,5 +95,5 @@ def get_semantic_score(headline: str, article_headlines: List[str]) -> float:
     Returns:
         Semantic similarity score (0.0 to 1.0)
     """
-    score, _ = calculate_semantic_similarity(headline, article_headlines)
+    score, _, _, _ = calculate_semantic_similarity(headline, article_headlines)
     return score
