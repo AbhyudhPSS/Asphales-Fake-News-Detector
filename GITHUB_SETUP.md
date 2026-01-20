@@ -7,7 +7,7 @@ Your code is committed and ready to push to GitHub! Follow these steps:
 1. Go to [GitHub](https://github.com) and sign in
 2. Click the "+" icon in the top right → "New repository"
 3. Repository name: `satya-ai-validator` (or your preferred name)
-4. Description: "AI-powered fake news verification system with React and Streamlit frontends"
+4. Description: "AI-powered fake news verification system with React frontend and FastAPI backend"
 5. Choose **Public** or **Private**
 6. **DO NOT** initialize with README, .gitignore, or license (we already have these)
 7. Click "Create repository"

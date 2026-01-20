@@ -31,9 +31,10 @@ class TestDecisionEngine(unittest.TestCase):
             "clickbait": 0.3
         }
         result = calculate_weighted_score(scores)
-        # Expected: 0.45*0.8 + 0.35*0.7 + 0.20*(1-0.3) = 0.36 + 0.245 + 0.14 = 0.745
-        # Note: Python's round() uses banker's rounding, so 0.745 rounds to 0.74
-        self.assertAlmostEqual(result, 0.74, places=2)
+        # Uses default weights from config.decision_config.py:
+        # semantic=0.15, credibility=0.80, clickbait=0.05 (with clickbait inverted)
+        # Expected: 0.15*0.8 + 0.80*0.7 + 0.05*(1-0.3) = 0.12 + 0.56 + 0.035 = 0.715 -> 0.71
+        self.assertAlmostEqual(result, 0.71, places=2)
     
     def test_calculate_weighted_score_clickbait_inversion(self):
         """Test that clickbait is properly inverted."""

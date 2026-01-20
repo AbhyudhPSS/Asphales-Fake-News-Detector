@@ -1,3 +1,3 @@
 @echo off
 echo Starting SATYA AI Backend API...
-.\venv\Scripts\python.exe api.py
+.\venv\Scripts\python.exe -m uvicorn api:app --host 0.0.0.0 --port 8000

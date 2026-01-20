@@ -1,3 +1,0 @@
-@echo off
-echo Starting SATYA AI Fake News Validation Engine...
-.\venv\Scripts\python.exe -m streamlit run app.py

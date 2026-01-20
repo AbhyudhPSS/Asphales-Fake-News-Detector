@@ -8,7 +8,6 @@ An AI-powered fake news verification system that combines **semantic similarity*
 ![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-green.svg)
 ![React](https://img.shields.io/badge/React-18.2-blue.svg)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)
 
 ---
 
@@ -45,10 +44,9 @@ An AI-powered fake news verification system that combines **semantic similarity*
   * **Clickbait Detection (20%)**
     Detects sensational or misleading language.
 
-* **Dual Frontend Options**
+* **React Frontend**
 
-  * **Streamlit Web App** for rapid prototyping
-  * **React Frontend** for modern production UI
+  * Integrated React UI in `satya-ai-frontend/`
 
 * **REST API**
   FastAPI backend for integration and automation.
@@ -61,10 +59,10 @@ An AI-powered fake news verification system that combines **semantic similarity*
 ## 🏗️ System Architecture
 
 ```
-┌────────────────────┐
-│ Frontend           │
-│ (React / Streamlit)│
-└─────────┬──────────┘
+┌──────────────────────────────┐
+│ Frontend                     │
+│ (satya-ai-frontend / React)  │
+└─────────────┬────────────────┘
           │
           ▼
 ┌────────────────────┐
@@ -92,7 +90,6 @@ An AI-powered fake news verification system that combines **semantic similarity*
 ```
 fakenews/
 ├── api.py
-├── app.py
 ├── verifier.py
 ├── analysis/
 │   ├── semantic_similarity.py
@@ -108,16 +105,10 @@ fakenews/
 │   ├── decision_engine.py
 │   ├── decision_logic.py
 │   └── result_formatter.py
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── App.tsx
-│   │   └── types.ts
-│   ├── package.json
-│   └── vite.config.ts
+├── satya-ai-frontend/
+│   └── satya-ai-validator-main/   # React frontend (Vite)
 ├── tests/
 ├── requirements.txt
-├── .env.example
 └── README.md
 ```
 
@@ -161,20 +152,16 @@ pip install -r requirements.txt
 
 #### 3. Configure environment variables
 
-```bash
-cp .env.example .env
-```
-
 ```env
 NEWSAPI_KEY=your_key_here
 GOOGLE_API_KEY=your_key_here
 GOOGLE_CSE_ID=your_cse_id_here
 ```
 
-#### 4. Set up React frontend (optional)
+#### 4. Set up React frontend
 
 ```bash
-cd frontend
+cd satya-ai-frontend/satya-ai-validator-main
 npm install
 cd ..
 ```
@@ -183,19 +170,9 @@ cd ..
 
 ## 🎯 Usage
 
-### Option 1: Streamlit Frontend
+### Run the FastAPI backend + React frontend
 
-```bash
-streamlit run app.py
-```
-
-Access at **[http://localhost:8501](http://localhost:8501)**
-
----
-
-### Option 2: React Frontend
-
-**Backend**
+**Backend (FastAPI)**
 
 ```bash
 python api.py
@@ -203,14 +180,14 @@ python api.py
 
 Runs on **[http://localhost:8000](http://localhost:8000)**
 
-**Frontend**
+**Frontend (satya-ai-frontend)**
 
 ```bash
-cd frontend
+cd satya-ai-frontend/satya-ai-validator-main
 npm run dev
 ```
 
-Runs on **[http://localhost:3000](http://localhost:3000)**
+Runs on **[http://localhost:8080](http://localhost:8080)**
 
 ---
 
@@ -236,6 +213,10 @@ curl -X POST http://localhost:8000/verify \
 API Docs: **[http://localhost:8000/docs](http://localhost:8000/docs)**
 
 ---
+
+### POST `/api/v1/validate`
+
+Frontend-friendly endpoint used by `satya-ai-frontend`.
 
 ## 📊 Verification Process
 
@@ -308,13 +289,6 @@ Swagger UI documentation.
 ---
 
 ## 🎨 Frontend Features
-
-### Streamlit
-
-* Dark UI
-* Live scoring
-* Evidence links
-* Score visualization
 
 ### React
 
